@@ -1,0 +1,23 @@
+Base:<a class="navbar-brand" href="{% url 'home' %}" id="brand">News Finder</a>
+
+Base: {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'accounts:logout' %} ">Выйти</a>
+          </li>
+          <li class="nav-item {% if request.path == update_url %} active {% endif %}">
+            <a class="nav-link" href="{% url 'accounts:update' %} ">Настройки</a>
+          </li>
+        {% else %}
+          <li class="nav-item {% if request.path == login_url %} active {% endif %}">
+            <a class="nav-link" href="{% url 'accounts:login' %}">Войти</a>
+          </li>
+          <li class="nav-item {% if request.path == register_url %} active {% endif %}">
+            <a class="nav-link" href="{% url 'accounts:register' %}">Регистрация</a>
+          </li>
+        {% endif %}
+
+Home: <a href="{% url 'accounts:register' %}"></a>
+
+Home form1: action="{% url 'list_st' %}"
+
+Home form2: action="{% url 'list_c' %}"
